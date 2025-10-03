@@ -1,0 +1,136 @@
+body {
+  font-family: sans-serif;
+  text-align: center;
+  background: #f4f4f4;
+}
+
+#keyboard {
+  display: flex;
+  justify-content: center;
+  margin: 40px auto 16px;
+  touch-action: none; /* prevents scroll during touch plays */
+}
+
+.white-container {
+  position: relative;
+}
+
+.key {
+  border: 1px solid #000;
+  box-sizing: border-box;
+  cursor: pointer;
+  user-select: none;
+
+  /* Place labels bottom-center */
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 8px;
+}
+
+.white {
+  width: 60px;
+  height: 200px;
+  background: white;
+  z-index: 1;
+}
+
+.white:active {
+  background: #ddd;
+}
+
+.black {
+  width: 40px;
+  height: 120px;
+  background: black;
+  position: absolute;
+  top: 0;
+  left: 40px; /* over the right half of the white key */
+  z-index: 2;
+  color: #fff; /* readable labels on black keys */
+}
+
+.black:active {
+  background: #444;
+}
+
+.black.disabled {
+  background: repeating-linear-gradient(
+    -45deg,
+    #ccc,
+    #ccc 6px,
+    #5a5a5a 6px,
+    #5b5b5b 10px
+  );
+  cursor: pointer;
+  pointer-events: auto; /* allow it to be pressed */
+  width: 20px;
+  height: 120px;
+  left: 40px;
+  top: 0;
+  position: absolute;
+  z-index: 3; /* sits above the C5 white key */
+}
+
+/* Label blocks */
+.label {
+  font-weight: 400;
+}
+
+.label.two-line {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.05;
+  font-size: 14px;
+}
+
+/* Instrument bar */
+#instrument-bar {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  margin: 12px auto 32px;
+}
+
+.instrument-btn {
+  background: #fff;
+  border: 2px solid #ccc;
+  border-radius: 12px;
+  padding: 8px;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  transition: transform .08s ease, border-color .2s ease, box-shadow .2s ease, filter .2s ease;
+}
+
+.instrument-btn img {
+  width: 48px;
+  height: 48px;
+  display: block;
+  pointer-events: none; /* avoid dragging/selecting the image */
+}
+
+.instrument-btn:not(.selected) {
+  filter: grayscale(0.6) brightness(0.9);
+}
+
+.instrument-btn.selected {
+  border-color: #0a74ff;
+  box-shadow: 0 0 0 3px rgba(10,116,255,0.15);
+  transform: translateY(-2px);
+}
+
+.instrument-btn:focus-visible {
+  outline: none;
+  border-color: #0a74ff;
+  box-shadow: 0 0 0 3px rgba(10,116,255,0.25);
+}
+
+/* Visually hidden, but accessible to screen readers */
+.sr-only {
+  position: absolute !important;
+  height: 1px; width: 1px;
+  overflow: hidden;
+  clip: rect(1px, 1px, 1px, 1px);
+  white-space: nowrap; border: 0; padding: 0; margin: -1px;
+}

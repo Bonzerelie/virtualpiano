@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>One Octave Piano</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <h1>Virtual Piano (C4–C5)</h1>
+
+  <div id="keyboard">
+    <div class="white-container">
+      <div class="key white" data-note="C4"><div class="label">C4</div></div>
+      <div class="key black" data-note="C#4">
+        <div class="label two-line"><span>C#</span><span>D♭</span></div>
+      </div>
+    </div>
+
+    <div class="white-container">
+      <div class="key white" data-note="D4"><div class="label">D4</div></div>
+      <div class="key black" data-note="D#4">
+        <div class="label two-line"><span>D#</span><span>E♭</span></div>
+      </div>
+    </div>
+
+    <div class="white-container">
+      <div class="key white" data-note="E4"><div class="label">E4</div></div>
+    </div>
+
+    <div class="white-container">
+      <div class="key white" data-note="F4"><div class="label">F4</div></div>
+      <div class="key black" data-note="F#4">
+        <div class="label two-line"><span>F#</span><span>G♭</span></div>
+      </div>
+    </div>
+
+    <div class="white-container">
+      <div class="key white" data-note="G4"><div class="label">G4</div></div>
+      <div class="key black" data-note="G#4">
+        <div class="label two-line"><span>G#</span><span>A♭</span></div>
+      </div>
+    </div>
+
+    <div class="white-container">
+      <div class="key white" data-note="A4"><div class="label">A4</div></div>
+      <div class="key black" data-note="A#4">
+        <div class="label two-line"><span>A#</span><span>B♭</span></div>
+      </div>
+    </div>
+
+    <div class="white-container">
+      <div class="key white" data-note="B4"><div class="label">B4</div></div>
+    </div>
+
+    <div class="white-container">
+      <div class="key white" data-note="C5"><div class="label">C5</div></div>
+      <div class="key black disabled" data-note="none"></div>
+    </div>
+  </div>
+
+  <!-- Instrument selector -->
+  <div id="instrument-bar" role="toolbar" aria-label="Instrument selector">
+    <button class="instrument-btn selected" data-instrument="piano" aria-pressed="true" title="Piano">
+      <img src="images/pianoicon.png" alt="Piano" draggable="false" />
+      <span class="sr-only">Piano</span>
+    </button>
+    <button class="instrument-btn" data-instrument="sine" aria-pressed="false" title="Sine wave">
+      <img src="images/sineicon.png" alt="Sine wave" draggable="false" />
+      <span class="sr-only">Sine wave</span>
+    </button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
